@@ -1,4 +1,5 @@
 import { badgeWidth, fetchBadge } from "@/lib/card/badge";
+import { resolveIcon } from "@/const/icons";
 import Card from "@/lib/card/card";
 import { formatHexColor } from "@/lib/utils/format";
 import { Badge, TextAnchor } from "@/types";
@@ -158,12 +159,16 @@ export default class SvgGenerator {
     badge: Badge,
     leftPadding: number
   ): Promise<string> => {
-    const badgeColor: string = formatHexColor(this.card.getTheme().badgeColor);
+    const badgeColor: string = formatHexColor(
+      badge.bgColor ?? this.card.getTheme().badgeColor
+    );
+
+    const icon = resolveIcon(badge.icon, badge.color.replace("%23", "#"));
 
     const url = `https://img.shields.io/badge/${
       badge.label
     }-${badgeColor}.svg?style=for-the-badge&logo=${
-      badge.icon
+      icon.startsWith("data:") ? encodeURIComponent(icon) : icon
     }&logoColor=${formatHexColor(badge.color)}&logoWidth=16`;
 
     const svg = await fetchBadge(url);

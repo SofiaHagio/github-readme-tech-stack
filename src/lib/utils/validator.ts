@@ -30,7 +30,8 @@ export const validateLine = (line: string): Badge[] => {
   // example badgeLine: react,react,ffffff
   for (const badgeLine of splitBySemi) {
     const splitByComma = badgeLine.split(",");
-    if (splitByComma.length !== 3) continue;
+    // the fourth value (background color of the badge) is optional
+    if (splitByComma.length !== 3 && splitByComma.length !== 4) continue;
 
     // add the comma and the semicolon back
     const logoName = splitByComma[0].replace("-base64-", ";base64,");
@@ -43,6 +44,7 @@ export const validateLine = (line: string): Badge[] => {
       icon: logoName,
       label: splitByComma[1],
       color: logoColor,
+      bgColor: splitByComma[3] ? formatHexColor(splitByComma[3]) : undefined,
     });
   }
 
