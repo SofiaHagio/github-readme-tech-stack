@@ -35,6 +35,7 @@ export type Badge = {
   icon: string;
   label: string;
   color: string;
+  bgColor?: string;
 };
 
 export type Line = {

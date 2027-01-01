@@ -120,3 +120,9 @@ This project is released under the [MIT License](LICENSE).
 - [markdown-badges](https://github.com/Ileriayo/markdown-badges)
 - [shields.io](https://shields.io/)
 - [simple-icons](https://simpleicons.org/)
+
+## Changes in this fork
+
+- **Color per badge**: each badge accepts an optional fourth value with its background color: `icon,label,logoColor,badgeColor`. Example: `line1=python,Python,5c7aaa,d6e8ff;`
+- **Extra icons**: `llm`, `rag`, `bedrock`, `aws` and `powerbi`, which are not available on Simple Icons.
+- **Dependencies**: Next.js and React updated to patched versions.
